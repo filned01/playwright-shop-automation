@@ -67,6 +67,8 @@ Set `APP_BASE_URL` or `API_BASE_URL` in the shell or local `.env` to select a di
 
 On Windows, `tools/install-daily-git-sync.ps1` installs a local Task Scheduler job that runs daily at 4:00 PM computer time. It runs lint, typecheck, and the routine Playwright suite before staging all repository changes, committing, and pushing to the current tracked `origin` branch. It skips when there are no changes, and stops on failed checks, branch divergence, or sensitive-looking filenames. The job runs under your interactive account, so you need to be signed in; if the laptop sleeps through the scheduled time, it starts when available after wake. Logs are written under `%LOCALAPPDATA%\PlaywrightShopDailyCommit\logs`. Remove the task with `Unregister-ScheduledTask -TaskName PlaywrightShopDailyCommit`.
 
+On Windows, `tools/install-mojtermin-monitor.ps1` installs a local scheduled monitor for January 2027 availability for resource `891281259` on Moj Termin. It checks immediately, then runs a separate check every two minutes starting December 14, 2026. Each check exits after polling, so no command window needs to stay open. It shows a Windows popup with available times and disables the schedule after finding openings. The site says its availability data updates every 15 minutes. Logs are written to `%LOCALAPPDATA%\MojTerminJanuary2027MariaDimzovaMonitor\monitor.log`. To remove the monitor, run `tools/uninstall-mojtermin-monitor.ps1`; this keeps the log.
+
 On Windows PowerShell, if script execution blocks `npm.ps1`, run commands with `npm.cmd` (for example, `npm.cmd test`). Open the latest local HTML report with `npx playwright show-report`.
 
 ## Team workflow
